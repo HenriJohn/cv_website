@@ -1,8 +1,13 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
+// Served from https://henrijohn.github.io/cv_website/ on GitHub Pages.
 export default defineConfig({
-  plugins: [react()],
   base: '/cv_website/',
+  build: {
+    // three.js is loaded on demand when the 3D section nears the viewport.
+    chunkSizeWarningLimit: 700,
+    rollupOptions: {
+      input: { site: 'index.html', cv: 'cv.html' },
+    },
+  },
 })
